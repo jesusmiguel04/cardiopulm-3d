@@ -50,7 +50,7 @@ export const StudyPanel: React.FC<StudyPanelProps> = ({
     : null;
 
   return (
-    <aside className="w-full md:w-[370px] lg:w-[430px] xl:w-[450px] shrink-0 border-l border-[#1f2c3d] bg-[#0f1722] flex flex-col h-full overflow-hidden">
+    <aside className="w-full lg:w-[420px] xl:w-[450px] shrink-0 lg:border-l border-[#1f2c3d] bg-[#0f1722] flex flex-col lg:h-full lg:overflow-hidden">
       {/* Header */}
       <div className="px-4 py-3 border-b border-[#1f2c3d]">
         <div className="flex items-center justify-between gap-2 text-[11px] text-slate-400">
@@ -84,37 +84,47 @@ export const StudyPanel: React.FC<StudyPanelProps> = ({
       </div>
 
       {/* Tabs */}
-      <div className="px-4 py-2 border-b border-[#1f2c3d] bg-[#0d141e] flex items-center gap-1">
+      <div className="px-3 sm:px-4 py-2 border-b border-[#1f2c3d] bg-[#0d141e] flex items-center gap-1">
         <button
           type="button"
           onClick={() => setTab('conceptos')}
-          className={`flex-1 py-1.5 px-2 rounded text-xs font-medium flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer ${
+          className={`flex-1 min-h-[42px] lg:min-h-0 py-1.5 px-2 rounded text-xs font-medium flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer ${
             tab === 'conceptos'
               ? 'bg-[#1a293c] text-sky-300 border border-sky-500/40'
               : 'text-slate-400 hover:text-slate-200'
           }`}
         >
           <BookOpen className="w-3.5 h-3.5 shrink-0" />
-          {moduleData.category === 'patologia' ? 'Guía de estudio' : 'Anatomía y Guía'}
+          <span className="sm:hidden">
+            {moduleData.category === 'patologia' ? 'Guía' : 'Teoría'}
+          </span>
+          <span className="hidden sm:inline">
+            {moduleData.category === 'patologia' ? 'Guía de estudio' : 'Anatomía y Guía'}
+          </span>
         </button>
 
         <button
           type="button"
           onClick={() => setTab('fisiologia')}
-          className={`flex-1 py-1.5 px-2 rounded text-xs font-medium flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer ${
+          className={`flex-1 min-h-[42px] lg:min-h-0 py-1.5 px-2 rounded text-xs font-medium flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer ${
             tab === 'fisiologia'
               ? 'bg-[#1a293c] text-sky-300 border border-sky-500/40'
               : 'text-slate-400 hover:text-slate-200'
           }`}
         >
           <Activity className="w-3.5 h-3.5 shrink-0" />
-          {moduleData.category === 'patologia' ? 'Prevención y fármacos' : 'Fisiología y Datos'}
+          <span className="sm:hidden">
+            {moduleData.category === 'patologia' ? 'Tratamiento' : 'Gráficas'}
+          </span>
+          <span className="hidden sm:inline">
+            {moduleData.category === 'patologia' ? 'Prevención y fármacos' : 'Fisiología y Datos'}
+          </span>
         </button>
 
         <button
           type="button"
           onClick={() => setTab('estructuras')}
-          className={`flex-1 py-1.5 px-2 rounded text-xs font-medium flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer ${
+          className={`flex-1 min-h-[42px] lg:min-h-0 py-1.5 px-2 rounded text-xs font-medium flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer ${
             tab === 'estructuras'
               ? 'bg-[#1a293c] text-sky-300 border border-sky-500/40'
               : 'text-slate-400 hover:text-slate-200'
@@ -125,8 +135,8 @@ export const StudyPanel: React.FC<StudyPanelProps> = ({
         </button>
       </div>
 
-      {/* Scrollable Body */}
-      <div className="flex-1 overflow-y-auto atlas-scroll p-4 space-y-5">
+      {/* Scrollable Body (Natural flow on mobile/tablet, inner scroll on desktop) */}
+      <div className="flex-1 lg:overflow-y-auto atlas-scroll p-3.5 sm:p-4 space-y-5">
         {tab === 'conceptos' && (
           <>
             {moduleData.id === 4 && (
@@ -340,7 +350,7 @@ export const StudyPanel: React.FC<StudyPanelProps> = ({
                       key={sid}
                       type="button"
                       onClick={() => onSelectStructure(sid)}
-                      className={`w-full text-left px-3 py-2 rounded-md border text-xs transition-colors flex items-center justify-between gap-2 cursor-pointer ${
+                      className={`w-full min-h-[44px] text-left px-3 py-2 rounded-md border text-xs transition-colors flex items-center justify-between gap-2 cursor-pointer ${
                         isSelected
                           ? 'bg-sky-600/20 border-sky-500/60 text-white'
                           : 'bg-[#131d2b] border-[#1f2c3d] text-slate-200 hover:border-slate-500'

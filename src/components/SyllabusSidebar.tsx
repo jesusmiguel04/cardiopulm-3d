@@ -1,5 +1,5 @@
 import React from 'react';
-import { Heart, Wind, Activity, CheckCircle2 } from 'lucide-react';
+import { Heart, Wind, Activity, CheckCircle2, X } from 'lucide-react';
 import { MODULES } from '../data/curriculum';
 import { ModuleCategory, ModuleData } from '../types/atlas';
 
@@ -7,6 +7,9 @@ interface SyllabusSidebarProps {
   activeModuleId: number;
   visitedModuleIds: number[];
   onSelectModule: (moduleId: number) => void;
+  mobileOpen?: boolean;
+  onCloseMobile?: () => void;
+  desktopVisible?: boolean;
 }
 
 const CATEGORIES: {
@@ -35,6 +38,9 @@ export const SyllabusSidebar: React.FC<SyllabusSidebarProps> = ({
   activeModuleId,
   visitedModuleIds,
   onSelectModule,
+  mobileOpen = false,
+  onCloseMobile,
+  desktopVisible = true,
 }) => {
   const grouped: Record<ModuleCategory, ModuleData[]> = {
     cardio: MODULES.filter((m) => m.category === 'cardio'),
@@ -42,15 +48,33 @@ export const SyllabusSidebar: React.FC<SyllabusSidebarProps> = ({
     patologia: MODULES.filter((m) => m.category === 'patologia'),
   };
 
-  return (
-    <aside className="w-64 lg:w-72 shrink-0 border-r border-[#1f2c3d] bg-[#0f1722] flex flex-col h-full overflow-hidden">
-      <div className="px-4 py-3 border-b border-[#1f2c3d] flex items-center justify-between">
-        <h2 className="text-xs font-semibold text-slate-200 tracking-wide">
-          Temario Académico ({MODULES.length})
-        </h2>
-        <span className="font-mono text-[11px] tabular-nums text-slate-400">
-          {visitedModuleIds.length}/{MODULES.length} vistos
-        </span>
+  const handlePick = (moduleId: number) => {
+    onSelectModule(moduleId);
+    onCloseMobile?.();
+  };
+
+  const sidebarContent = (
+    <>
+      <div className="px-4 py-3 border-b border-[#1f2c3d] flex items-center justify-between gap-2 shrink-0">
+        <div className="min-w-0">
+          <h2 className="text-xs font-semibold text-slate-200 tracking-wide">
+            Temario Académico ({MODULES.length})
+          </h2>
+          <span className="font-mono text-[11px] tabular-nums text-slate-400">
+            {visitedModuleIds.length}/{MODULES.length} vistos
+          </span>
+        </div>
+
+        {onCloseMobile && (
+          <button
+            type="button"
+            onClick={onCloseMobile}
+            aria-label="Cerrar temario"
+            className="lg:hidden min-h-[40px] min-w-[40px] rounded-md border border-[#243244] bg-[#141f2d] text-slate-300 hover:text-white flex items-center justify-center cursor-pointer shrink-0"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        )}
       </div>
 
       <nav className="flex-1 overflow-y-auto atlas-scroll p-3 space-y-5">
@@ -66,7 +90,7 @@ export const SyllabusSidebar: React.FC<SyllabusSidebarProps> = ({
               </span>
             </div>
 
-            <div className="space-y-1">
+            <div className="space-y-1.5">
               {grouped[cat.key].map((mod) => {
                 const isActive = mod.id === activeModuleId;
                 const isVisited = visitedModuleIds.includes(mod.id);
@@ -76,11 +100,11 @@ export const SyllabusSidebar: React.FC<SyllabusSidebarProps> = ({
                     key={mod.id}
                     data-module-id={mod.id}
                     type="button"
-                    onClick={() => onSelectModule(mod.id)}
-                    className={`w-full text-left px-2.5 py-2 rounded-md transition-colors flex items-start gap-2.5 cursor-pointer ${
+                    onClick={() => handlePick(mod.id)}
+                    className={`w-full min-h-[48px] text-left px-3 py-2 rounded-md transition-colors flex items-start gap-2.5 cursor-pointer ${
                       isActive
                         ? 'bg-[#1a293c] text-white border border-sky-500/45'
-                        : 'text-slate-300 hover:bg-[#152030] border border-transparent'
+                        : 'text-slate-300 hover:bg-[#152030] active:bg-[#19283c] border border-transparent'
                     }`}
                   >
                     <span
@@ -92,7 +116,7 @@ export const SyllabusSidebar: React.FC<SyllabusSidebarProps> = ({
                     </span>
 
                     <div className="flex-1 min-w-0">
-                      <div className="text-xs font-medium leading-snug truncate">
+                      <div className="text-xs font-medium leading-snug">
                         {mod.title}
                       </div>
                       <div className="text-[11px] text-slate-400 truncate mt-0.5">
@@ -110,6 +134,35 @@ export const SyllabusSidebar: React.FC<SyllabusSidebarProps> = ({
           </div>
         ))}
       </nav>
-    </aside>
+    </>
+  );
+
+  return (
+    <>
+      {/* Mobile & Tablet Slide-Over Drawer (< lg) */}
+      {mobileOpen && (
+        <div
+          className="fixed inset-0 z-50 lg:hidden flex"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Temario Académico"
+        >
+          <div
+            className="fixed inset-0 bg-black/65 backdrop-blur-[2px]"
+            onClick={onCloseMobile}
+          />
+          <aside className="relative z-10 w-[min(86vw,340px)] h-full border-r border-[#243244] bg-[#0f1722] flex flex-col shadow-2xl">
+            {sidebarContent}
+          </aside>
+        </div>
+      )}
+
+      {/* Desktop Fixed Left Column (>= lg) */}
+      {desktopVisible && (
+        <aside className="hidden lg:flex w-64 xl:w-72 shrink-0 border-r border-[#1f2c3d] bg-[#0f1722] flex-col h-full overflow-hidden">
+          {sidebarContent}
+        </aside>
+      )}
+    </>
   );
 };

@@ -364,24 +364,24 @@ export const ActionPotentialWidget: React.FC = () => {
             <button
               type="button"
               onClick={() => handleSwitchType('rapida')}
-              className={`py-1.5 px-2 text-xs rounded transition-colors whitespace-nowrap cursor-pointer ${
+              className={`min-h-[40px] py-1.5 px-2 text-[11px] sm:text-xs rounded transition-colors truncate cursor-pointer ${
                 apType === 'rapida'
                   ? 'bg-sky-600/80 text-white font-medium'
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
-              Respuesta Rápida (Miocito)
+              Respuesta Rápida
             </button>
             <button
               type="button"
               onClick={() => handleSwitchType('lenta')}
-              className={`py-1.5 px-2 text-xs rounded transition-colors whitespace-nowrap cursor-pointer ${
+              className={`min-h-[40px] py-1.5 px-2 text-[11px] sm:text-xs rounded transition-colors truncate cursor-pointer ${
                 apType === 'lenta'
                   ? 'bg-amber-600/80 text-white font-medium'
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
-              Respuesta Lenta (Marcapasos)
+              Marcapasos (Lenta)
             </button>
           </div>
         </div>
@@ -390,7 +390,7 @@ export const ActionPotentialWidget: React.FC = () => {
         {apType === 'rapida' ? (
           <svg
             viewBox="0 0 360 175"
-            className="w-full h-44 rounded bg-[#080d14] border border-[#1c2838]"
+            className="w-full h-48 sm:h-44 rounded bg-[#080d14] border border-[#1c2838]"
           >
             {/* Axes */}
             <line x1="40" y1="16" x2="40" y2="140" stroke="#475569" strokeWidth="1" />
@@ -484,7 +484,7 @@ export const ActionPotentialWidget: React.FC = () => {
         ) : (
           <svg
             viewBox="0 0 360 175"
-            className="w-full h-44 rounded bg-[#080d14] border border-[#1c2838]"
+            className="w-full h-48 sm:h-44 rounded bg-[#080d14] border border-[#1c2838]"
           >
             {/* Axes */}
             <line x1="40" y1="16" x2="40" y2="140" stroke="#475569" strokeWidth="1" />
@@ -562,7 +562,7 @@ export const ActionPotentialWidget: React.FC = () => {
               key={key}
               type="button"
               onClick={() => setSelectedPhase(key)}
-              className={`px-2.5 py-1 rounded text-xs font-medium border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`min-h-[38px] px-3 py-1.5 rounded text-xs font-medium border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 activePhaseKey === key
                   ? 'bg-sky-500/20 border-sky-400 text-sky-100'
                   : 'bg-[#141f2d] border-[#243244] text-slate-300 hover:border-slate-500'
@@ -862,7 +862,7 @@ export const EcgReaderWidget: React.FC<EcgReaderProps> = ({
 
         <svg
           viewBox="0 0 360 112"
-          className="w-full h-32 rounded bg-[#0c0a0d] border border-[#2a1f28]"
+          className="w-full h-36 sm:h-32 rounded bg-[#0c0a0d] border border-[#2a1f28]"
         >
           {/* Millimeter fine grid (10px = 1 big box = 0.20s / 0.5mV) */}
           {Array.from({ length: 36 }).map((_, i) => (
@@ -924,11 +924,11 @@ export const EcgReaderWidget: React.FC<EcgReaderProps> = ({
         </svg>
 
         {/* Calibration Strip */}
-        <div className="grid grid-cols-2 gap-1.5 text-[11px] font-mono tabular-nums">
-          <div className="rounded bg-[#121c29] border border-[#1f2c3d] px-2 py-1 text-slate-300">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px] font-mono tabular-nums">
+          <div className="rounded bg-[#121c29] border border-[#1f2c3d] px-2.5 py-1.5 text-slate-300">
             <span className="text-rose-300">Tiempo (25 mm/s):</span> 1 mm = 0.04 s · 5 mm = 0.20 s
           </div>
-          <div className="rounded bg-[#121c29] border border-[#1f2c3d] px-2 py-1 text-slate-300">
+          <div className="rounded bg-[#121c29] border border-[#1f2c3d] px-2.5 py-1.5 text-slate-300">
             <span className="text-sky-300">Voltaje (10 mm/mV):</span> 1 mm = 0.1 mV · 10 mm = 1 mV
           </div>
         </div>
@@ -943,7 +943,7 @@ export const EcgReaderWidget: React.FC<EcgReaderProps> = ({
                 setSelectedWave(k);
                 onFocusStructure(ECG_WAVE_DETAILS[k].structureId);
               }}
-              className={`px-2 py-1 rounded text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`min-h-[38px] px-2.5 py-1.5 rounded text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 selectedWave === k
                   ? 'bg-amber-500/20 text-amber-300 border border-amber-500/50'
                   : 'bg-[#16202e] text-slate-300 border border-[#243244] hover:border-slate-500'
@@ -972,13 +972,13 @@ export const EcgReaderWidget: React.FC<EcgReaderProps> = ({
           <span className="text-[11px] text-teal-300 font-mono">{leadGroup.plane.split(' ')[1]}</span>
         </div>
 
-        <div className="grid grid-cols-3 gap-1.5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
           {ECG_LEAD_GROUPS.map((g) => (
             <button
               key={g.id}
               type="button"
               onClick={() => setSelectedLeadGroupId(g.id)}
-              className={`px-2 py-1.5 rounded text-[11px] font-mono font-medium border transition-colors whitespace-nowrap cursor-pointer ${
+              className={`min-h-[40px] px-2 py-1.5 rounded text-[11px] font-mono font-medium border transition-colors whitespace-nowrap cursor-pointer ${
                 selectedLeadGroupId === g.id
                   ? 'bg-teal-500/20 border-teal-400 text-teal-200'
                   : 'bg-[#141f2d] border-[#243244] text-slate-300 hover:border-slate-500'
@@ -1009,21 +1009,21 @@ export const EcgReaderWidget: React.FC<EcgReaderProps> = ({
 
         {/* Paso 1: Frecuencia (300 / cuadros grandes) */}
         <div className="rounded-md bg-[#0a1019] border border-[#1f2c3d] p-2.5 space-y-2 text-xs">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2">
             <span className="font-semibold text-sky-300">
-              Paso 1 · Frecuencia (300 / cuadros grandes R–R)
+              Paso 1 · Frecuencia (300 / cuadros R–R)
             </span>
-            <span className="font-mono text-sm font-bold tabular-nums text-emerald-400">
+            <span className="font-mono text-sm font-bold tabular-nums text-emerald-400 shrink-0">
               {calculatedHr} lpm
             </span>
           </div>
-          <div className="grid grid-cols-6 gap-1">
+          <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
             {[1, 2, 3, 4, 5, 6].map((boxes) => (
               <button
                 key={boxes}
                 type="button"
                 onClick={() => setRrBigBoxes(boxes)}
-                className={`py-1 rounded text-[11px] font-mono tabular-nums border cursor-pointer ${
+                className={`min-h-[38px] py-1.5 rounded text-[11px] font-mono tabular-nums border cursor-pointer ${
                   rrBigBoxes === boxes
                     ? 'bg-sky-500/25 border-sky-400 text-white font-semibold'
                     : 'bg-[#141f2d] border-[#243244] text-slate-300'
@@ -1053,7 +1053,7 @@ export const EcgReaderWidget: React.FC<EcgReaderProps> = ({
             <button
               type="button"
               onClick={() => setDiPositive((v) => !v)}
-              className={`py-1.5 px-2 rounded border font-mono text-[11px] cursor-pointer ${
+              className={`min-h-[40px] py-1.5 px-2 rounded border font-mono text-xs cursor-pointer ${
                 diPositive
                   ? 'bg-emerald-500/15 border-emerald-500/50 text-emerald-200'
                   : 'bg-rose-500/15 border-rose-500/50 text-rose-200'
@@ -1064,7 +1064,7 @@ export const EcgReaderWidget: React.FC<EcgReaderProps> = ({
             <button
               type="button"
               onClick={() => setAvfPositive((v) => !v)}
-              className={`py-1.5 px-2 rounded border font-mono text-[11px] cursor-pointer ${
+              className={`min-h-[40px] py-1.5 px-2 rounded border font-mono text-xs cursor-pointer ${
                 avfPositive
                   ? 'bg-emerald-500/15 border-emerald-500/50 text-emerald-200'
                   : 'bg-rose-500/15 border-rose-500/50 text-rose-200'

@@ -47,6 +47,7 @@ export default function App() {
   const [activeModuleId, setActiveModuleId] = useState<number>(initialModule.id);
   const [visitedModuleIds, setVisitedModuleIds] = useState<number[]>([initialModule.id]);
   const [leftCollapsed, setLeftCollapsed] = useState(false);
+  const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const [rightCollapsed, setRightCollapsed] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(false);
 
@@ -246,6 +247,7 @@ export default function App() {
   const handleSelectModule = (moduleId: number) => {
     applyModulePreset(moduleId);
     setRightCollapsed(false);
+    setMobileDrawerOpen(false);
     if (mode === 'quiz') {
       resetQuizState();
     }
@@ -312,7 +314,7 @@ export default function App() {
       : activeModule.config3D.pathology;
 
   return (
-    <div className="h-screen w-screen flex flex-col bg-[#0b1118] text-slate-100 overflow-hidden">
+    <div className="min-h-screen lg:h-screen w-full flex flex-col bg-[#0b1118] text-slate-100 overflow-x-hidden lg:overflow-hidden">
       <TopBar
         mode={mode}
         onChangeMode={(nextMode) => {
@@ -330,23 +332,28 @@ export default function App() {
         onToggleSound={handleToggleSound}
         leftCollapsed={leftCollapsed}
         onToggleLeft={() => setLeftCollapsed((v) => !v)}
+        mobileDrawerOpen={mobileDrawerOpen}
+        onOpenMobileDrawer={() => setMobileDrawerOpen(true)}
         rightCollapsed={rightCollapsed}
         onToggleRight={() => setRightCollapsed((v) => !v)}
+        activeModuleLabel={`${activeModule.numberLabel}. ${activeModule.shortTitle}`}
         onSelectModuleFromSearch={(mid) => {
           setMode('estudio');
           applyModulePreset(mid);
+          setMobileDrawerOpen(false);
         }}
         onSelectStructureFromSearch={handleSelectStructureFromSearch}
       />
 
-      <main className="flex-1 flex min-h-0 overflow-hidden relative">
-        {!leftCollapsed && (
-          <SyllabusSidebar
-            activeModuleId={activeModuleId}
-            visitedModuleIds={visitedModuleIds}
-            onSelectModule={handleSelectModule}
-          />
-        )}
+      <main className="flex-1 flex flex-col lg:flex-row min-h-0 lg:overflow-hidden relative">
+        <SyllabusSidebar
+          activeModuleId={activeModuleId}
+          visitedModuleIds={visitedModuleIds}
+          onSelectModule={handleSelectModule}
+          mobileOpen={mobileDrawerOpen}
+          onCloseMobile={() => setMobileDrawerOpen(false)}
+          desktopVisible={!leftCollapsed}
+        />
 
         <AnatomicalAtlasCanvas
           activeModel={activeModel}
@@ -371,8 +378,12 @@ export default function App() {
           onHoverStructure={setHoveredStructureId}
         />
 
-        {!rightCollapsed &&
-          (mode === 'estudio' ? (
+        <div
+          className={`w-full lg:w-auto shrink-0 lg:h-full lg:flex ${
+            rightCollapsed ? 'lg:hidden' : 'block'
+          }`}
+        >
+          {mode === 'estudio' ? (
             <StudyPanel
               moduleData={activeModule}
               selectedStructureId={selectedStructureId}
@@ -402,7 +413,8 @@ export default function App() {
               onRestartQuiz={resetQuizState}
               finished={quizFinished}
             />
-          ))}
+          )}
+        </div>
       </main>
     </div>
   );

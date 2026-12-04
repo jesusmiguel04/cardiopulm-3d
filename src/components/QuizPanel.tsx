@@ -52,9 +52,9 @@ export const QuizPanel: React.FC<QuizPanelProps> = ({
   const modTitle = MODULES_BY_ID[activeModuleId]?.shortTitle ?? 'Módulo';
 
   return (
-    <aside className="w-full md:w-[410px] lg:w-[440px] shrink-0 border-l border-[#1f2c3d] bg-[#0f1722] flex flex-col h-full overflow-hidden">
+    <aside className="w-full lg:w-[420px] xl:w-[450px] shrink-0 lg:border-l border-[#1f2c3d] bg-[#0f1722] flex flex-col lg:h-full lg:overflow-hidden">
       {/* Header & Scope Switcher */}
-      <div className="px-4 py-3 border-b border-[#1f2c3d] space-y-2.5">
+      <div className="px-3.5 sm:px-4 py-3 border-b border-[#1f2c3d] space-y-2.5">
         <div className="flex items-center justify-between gap-2">
           <h2 className="font-display text-base font-semibold text-slate-50">
             Autoevaluación / Quiz 3D
@@ -64,11 +64,11 @@ export const QuizPanel: React.FC<QuizPanelProps> = ({
           </span>
         </div>
 
-        <div className="flex rounded-md bg-[#141f2d] p-0.5 border border-[#243244]">
+        <div className="grid grid-cols-2 rounded-md bg-[#141f2d] p-0.5 border border-[#243244]">
           <button
             type="button"
             onClick={() => onChangeScope('modulo')}
-            className={`flex-1 py-1.5 px-2 rounded text-xs font-medium transition-colors truncate cursor-pointer ${
+            className={`min-h-[40px] lg:min-h-0 py-1.5 px-2 rounded text-xs font-medium transition-colors truncate cursor-pointer ${
               scope === 'modulo'
                 ? 'bg-sky-600 text-white'
                 : 'text-slate-300 hover:text-white'
@@ -79,7 +79,7 @@ export const QuizPanel: React.FC<QuizPanelProps> = ({
           <button
             type="button"
             onClick={() => onChangeScope('global')}
-            className={`flex-1 py-1.5 px-2 rounded text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
+            className={`min-h-[40px] lg:min-h-0 py-1.5 px-2 rounded text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
               scope === 'global'
                 ? 'bg-amber-600 text-white'
                 : 'text-slate-300 hover:text-white'
@@ -91,7 +91,7 @@ export const QuizPanel: React.FC<QuizPanelProps> = ({
       </div>
 
       {/* Body */}
-      <div className="flex-1 overflow-y-auto atlas-scroll p-4 space-y-4">
+      <div className="flex-1 lg:overflow-y-auto atlas-scroll p-3.5 sm:p-4 space-y-4">
         {questions.length === 0 ? (
           <div className="rounded-lg border border-[#243244] bg-[#131d2b] p-4 text-xs text-slate-300 space-y-3 leading-relaxed">
             <p>
@@ -187,12 +187,12 @@ export const QuizPanel: React.FC<QuizPanelProps> = ({
                         type="button"
                         disabled={isAnswered}
                         onClick={() => onSelectMultipleChoice(idx)}
-                        className={`w-full text-left px-3 py-2.5 rounded-md border text-xs transition-colors cursor-pointer ${
+                        className={`w-full min-h-[48px] text-left px-3.5 py-2.5 rounded-md border text-xs leading-relaxed transition-colors cursor-pointer ${
                           isAnswered
                             ? isCorrectOpt
                               ? 'border-emerald-500/70 bg-emerald-500/15 text-emerald-100'
                               : 'border-[#1f2c3d] bg-[#0f1722] text-slate-400'
-                            : 'border-[#243244] bg-[#0f1722] text-slate-200 hover:border-sky-400 hover:bg-[#162233]'
+                            : 'border-[#243244] bg-[#0f1722] text-slate-200 hover:border-sky-400 hover:bg-[#162233] active:bg-[#19283c]'
                         }`}
                       >
                         {opt}
@@ -207,7 +207,7 @@ export const QuizPanel: React.FC<QuizPanelProps> = ({
                 <button
                   type="button"
                   onClick={onToggleHint}
-                  className="text-xs text-amber-300/90 hover:text-amber-200 flex items-center gap-1.5 cursor-pointer"
+                  className="min-h-[40px] py-1.5 text-xs text-amber-300/90 hover:text-amber-200 flex items-center gap-1.5 cursor-pointer"
                 >
                   <HelpCircle className="w-3.5 h-3.5" />
                   {showHint ? 'Ocultar pista' : 'Mostrar pista anatómica'}
@@ -259,7 +259,7 @@ export const QuizPanel: React.FC<QuizPanelProps> = ({
                 <button
                   type="button"
                   onClick={onNextQuestion}
-                  className="w-full py-2 px-3 rounded-md bg-sky-600 hover:bg-sky-500 text-white text-xs font-medium flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="w-full min-h-[44px] py-2.5 px-3 rounded-md bg-sky-600 hover:bg-sky-500 text-white text-xs font-medium flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   {currentIndex + 1 >= questions.length
                     ? 'Ver puntuación final'
