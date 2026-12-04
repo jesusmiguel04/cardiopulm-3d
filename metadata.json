@@ -1,0 +1,8 @@
+{
+  "name": "CardioPulm 3D",
+  "description": "Atlas interactivo 3D en español para estudiar anatomía, fisiología y patologías del corazón y los pulmones sin dependencias externas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
